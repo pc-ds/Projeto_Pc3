@@ -2,16 +2,29 @@ import Pessoa from './Pessoa.jsx';
 import Treino from './Treino.jsx';
 
 export default class Professor extends Pessoa {
+  static #ultimoNumero = 0;
+
   #especialidade;
   #registro;
-  #treinos;
+  #treinos = [];
 
   constructor(cpf, nome, idade, especialidade, registro) {
-    super.setCpf(cpf);
-    super.setIdade(idade);
-    super.setNome(nome);
+    super();
+    this.setId(Professor.#gerarId());
+    this.setCpf(cpf);
+    this.setIdade(idade);
+    this.setNome(nome);
     this.setEspecialidade(especialidade);
     this.setRegistro(registro);
+  }
+
+  // Gera ids incrementais no formato 1-001, 1-002, ..., 1-999
+  static #gerarId() {
+    if (Professor.#ultimoNumero >= 999) {
+      throw new Error('Limite de 999 professores atingido.');
+    }
+    Professor.#ultimoNumero += 1;
+    return `1-${String(Professor.#ultimoNumero).padStart(3, '0')}`;
   }
 
   setEspecialidade(especialidade) {
