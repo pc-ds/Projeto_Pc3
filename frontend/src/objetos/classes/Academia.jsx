@@ -30,10 +30,11 @@ export default class Academia {
     if (!this.#alunos.has(id)) return false;
 
     for (const professor of this.#professores.values()) {
-      for (const treino of [...professor.getTreinos()]) {
-        if (treino.getIdAluno() === id) {
-          professor.removerTreino(treino);
-        }
+      const treinosDoAluno = professor
+        .getTreinos()
+        .filter((treino) => treino.getIdAluno() === id);
+      for (const treino of treinosDoAluno) {
+        professor.removerTreino(treino);
       }
     }
     return this.#alunos.delete(id);

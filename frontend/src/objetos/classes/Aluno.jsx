@@ -6,14 +6,35 @@ export default class Aluno extends Pessoa {
   #objetivo;
   #plano;
 
-  constructor(cpf, nome, idade, objetivo, plano) {
+  // `id` só deve ser passado ao restaurar um aluno salvo; ao cadastrar um novo,
+  // deixe de fora que o id incremental é gerado automaticamente.
+  constructor(cpf, nome, idade, objetivo, plano, id) {
     super();
-    this.setId(Aluno.#gerarId());
+    if (id === undefined) {
+      this.setId(Aluno.#gerarId());
+    } else {
+      if (typeof id !== 'string' || !id.startsWith('2-') || !this.setId(id)) {
+        throw new Error(`Id de aluno inválido: ${id}`);
+      }
+      // Garante que o próximo id gerado não repita um que já existe
+      Aluno.restaurarContador(Number(id.slice(2)));
+    }
     this.setCpf(cpf);
     this.setIdade(idade);
     this.setNome(nome);
     this.setObjetivo(objetivo);
     this.setPlano(plano);
+  }
+
+  static getUltimoNumero() {
+    return Aluno.#ultimoNumero;
+  }
+
+  // Só avança o contador (nunca recua), para não repetir ids já usados
+  static restaurarContador(numero) {
+    if (Number.isInteger(numero) && numero > Aluno.#ultimoNumero) {
+      Aluno.#ultimoNumero = numero;
+    }
   }
 
   // Gera ids incrementais no formato 2-001, 2-002, ..., 2-999
@@ -47,5 +68,28 @@ export default class Aluno extends Pessoa {
 
   getPlano() {
     return this.#plano;
+  }
+
+  // Os campos são privados, então o JSON.stringify precisa desta ajuda
+  toJSON() {
+    return {
+      id: this.getId(),
+      cpf: this.getCpf(),
+      nome: this.getNome(),
+      idade: this.getIdade(),
+      objetivo: this.getObjetivo(),
+      plano: this.getPlano(),
+    };
+  }
+
+  static fromJSON(dados) {
+    return new Aluno(
+      dados.cpf,
+      dados.nome,
+      dados.idade,
+      dados.objetivo,
+      dados.plano,
+      dados.id,
+    );
   }
 }
