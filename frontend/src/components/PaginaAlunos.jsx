@@ -30,7 +30,23 @@ export default function PaginaAlunos() {
   }, []);
 
   function atualizarCampo(evento) {
-    setForm({ ...form, [evento.target.name]: evento.target.value });
+    const { name, value } = evento.target;
+    const novoValor = name === 'cpf' ? value.replace(/\D/g, '').slice(0, 11) : value;
+    setForm({ ...form, [name]: novoValor });
+  }
+
+  function mascararCpf(cpf) {
+    const digitos = String(cpf).replace(/\D/g, '');
+    const p1 = digitos.slice(0, 3);
+    const p2 = digitos.slice(3, 6);
+    const p3 = digitos.slice(6, 9);
+    const p4 = digitos.slice(9, 11);
+
+    let resultado = p1;
+    if (p2) resultado += '.' + p2;
+    if (p3) resultado += '.' + p3;
+    if (p4) resultado += '-' + p4;
+    return resultado; 
   }
 
   function cancelar() {
@@ -51,8 +67,8 @@ export default function PaginaAlunos() {
     setErro('');
   }
 
-  async function salvar(evento) {
-    evento.preventDefault();
+  async function salvar(cpf) {
+    cpf.preventDefault();
     try {
       if (editandoId) {
         await atualizarAluno(editandoId, form);
@@ -88,15 +104,20 @@ export default function PaginaAlunos() {
           CPF
           <input
             name="cpf"
-            value={form.cpf}
+            value={mascararCpf(form.cpf)}
             onChange={atualizarCampo}
             placeholder="000.000.000-00"
             inputMode="numeric"
+            maxLength="14"
           />
         </label>
         <label>
           Nome
-          <input name="nome" value={form.nome} onChange={atualizarCampo} />
+          <input 
+            name="nome" 
+            value={form.nome} 
+            onChange={atualizarCampo} 
+          />
         </label>
         <label>
           Idade

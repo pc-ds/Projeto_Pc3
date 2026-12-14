@@ -23,7 +23,7 @@ function carregar() {
       academia.adicionarAluno(Aluno.fromJSON(dados));
     }
   } catch {
-    // Dados ilegíveis ou corrompidos: começa com a lista vazia
+    
   }
 }
 
@@ -31,7 +31,6 @@ function salvar() {
   localStorage.setItem(
     CHAVE,
     JSON.stringify({
-      // Guardamos o contador para não reaproveitar ids de alunos excluídos
       ultimoNumero: Aluno.getUltimoNumero(),
       alunos: academia.listarAlunos(),
     }),

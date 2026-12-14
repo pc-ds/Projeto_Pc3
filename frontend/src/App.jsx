@@ -1,4 +1,4 @@
-import PaginaAlunos from './paginas/PaginaAlunos.jsx';
+import PaginaAlunos from './components/PaginaAlunos.jsx';
 
 export default function App() {
   return (

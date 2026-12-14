@@ -5,6 +5,7 @@ export default class Aluno extends Pessoa {
 
   #objetivo;
   #plano;
+  #treinos = [];
 
   // `id` só deve ser passado ao restaurar um aluno salvo; ao cadastrar um novo,
   // deixe de fora que o id incremental é gerado automaticamente.
@@ -70,7 +71,29 @@ export default class Aluno extends Pessoa {
     return this.#plano;
   }
 
-  // Os campos são privados, então o JSON.stringify precisa desta ajuda
+  getTreinos(){
+      return this.#treinos;
+    }
+  
+    adicionarTreino(treino){
+      if(treino && treino instanceof Treino){
+          this.#treinos.push(treino);
+          return true;
+      }
+      return false;
+    }
+  
+    removerTreino(treino){
+      if(treino && treino instanceof Treino){
+          const index = this.#treinos.indexOf(treino);
+          if(index > -1){
+              this.#treinos.splice(index, 1);
+              return true;
+          }
+      }
+      return false;
+    }
+
   toJSON() {
     return {
       id: this.getId(),
