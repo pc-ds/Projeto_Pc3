@@ -115,3 +115,14 @@ td.acoes {
     overflow-x: auto;
   }
 }
+
+.abas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

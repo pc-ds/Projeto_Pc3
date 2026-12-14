@@ -1,19 +1,20 @@
+// O treino liga um aluno a um professor pelo CPF de cada um.
 export default class Treino {
-  #idAluno;
+  #cpfAluno;
   #exercicios;
   #frequencia;
-  #idProfessor;
+  #cpfProfessor;
 
-  setIdAluno(idAluno) {
-    if (idAluno) {
-      this.#idAluno = idAluno;
+  setCpfAluno(cpfAluno) {
+    if (cpfAluno) {
+      this.#cpfAluno = cpfAluno;
       return true;
     }
     return false;
   }
 
-  getIdAluno() {
-    return this.#idAluno;
+  getCpfAluno() {
+    return this.#cpfAluno;
   }
 
   setExercicios(exercicios) {
@@ -40,15 +41,15 @@ export default class Treino {
     return this.#frequencia;
   }
 
-  setIdProfessor(idProfessor) {
-    if (idProfessor) {
-      this.#idProfessor = idProfessor;
+  setCpfProfessor(cpfProfessor) {
+    if (cpfProfessor) {
+      this.#cpfProfessor = cpfProfessor;
       return true;
     }
     return false;
   }
 
-  getIdProfessor() {
-    return this.#idProfessor;
+  getCpfProfessor() {
+    return this.#cpfProfessor;
   }
 }

@@ -1,10 +1,33 @@
+import { useState } from 'react';
 import PaginaAlunos from './components/PaginaAlunos.jsx';
+import PaginaProfessores from './components/PaginaProfessores.jsx';
 
 export default function App() {
+  // Qual página está visível: 'alunos' ou 'professores'
+  const [aba, setAba] = useState('alunos');
+
   return (
     <main className="app">
       <h1>Academia</h1>
-      <PaginaAlunos />
+
+      <nav className="abas">
+        <button
+          type="button"
+          className={aba === 'alunos' ? '' : 'secundario'}
+          onClick={() => setAba('alunos')}
+        >
+          Alunos
+        </button>
+        <button
+          type="button"
+          className={aba === 'professores' ? '' : 'secundario'}
+          onClick={() => setAba('professores')}
+        >
+          Professores
+        </button>
+      </nav>
+
+      {aba === 'alunos' ? <PaginaAlunos /> : <PaginaProfessores />}
     </main>
   );
 }

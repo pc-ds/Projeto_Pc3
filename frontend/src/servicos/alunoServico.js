@@ -1,44 +1,19 @@
-import Academia from '../objetos/classes/Academia.jsx';
 import Aluno from '../objetos/classes/Aluno.jsx';
+import { somenteDigitos } from '../utils/cpf.js';
+import { academia, salvar } from './academia.js';
 
 // Camada de acesso aos dados de alunos.
 //
 // A tela só conversa com este arquivo, e ele devolve objetos simples (sem as
-// classes). Hoje os dados ficam no localStorage; quando houver um backend,
-// basta trocar o corpo destas funções por chamadas fetch, mantendo os mesmos
-// nomes, argumentos e retornos. As funções já são async por esse motivo.
-
-const CHAVE = 'academia:alunos';
-const academia = new Academia();
-
-carregar();
-
-function carregar() {
-  try {
-    const bruto = localStorage.getItem(CHAVE);
-    const { ultimoNumero = 0, alunos = [] } = bruto ? JSON.parse(bruto) : {};
-
-    Aluno.restaurarContador(ultimoNumero);
-    for (const dados of alunos) {
-      academia.adicionarAluno(Aluno.fromJSON(dados));
-    }
-  } catch {
-    
-  }
-}
-
-function salvar() {
-  localStorage.setItem(
-    CHAVE,
-    JSON.stringify({
-      ultimoNumero: Aluno.getUltimoNumero(),
-      alunos: academia.listarAlunos(),
-    }),
-  );
-}
+// classes). Hoje os dados ficam no localStorage (veja academia.js); quando
+// houver um backend, basta trocar o corpo destas funções por chamadas fetch,
+// mantendo os mesmos nomes, argumentos e retornos. As funções já são async
+// por esse motivo.
+//
+// O CPF identifica o aluno. Por isso ele não pode ser alterado na edição.
 
 function validar(dados) {
-  const cpf = String(dados.cpf ?? '').replace(/\D/g, '');
+  const cpf = somenteDigitos(dados.cpf);
   const nome = String(dados.nome ?? '').trim();
   const idade = Number(dados.idade);
   const objetivo = String(dados.objetivo ?? '').trim();
@@ -62,7 +37,7 @@ export async function listarAlunos() {
 export async function criarAluno(dados) {
   const { cpf, nome, idade, objetivo, plano } = validar(dados);
 
-  if (academia.buscarAlunoPorCpf(cpf)) {
+  if (academia.buscarAluno(cpf)) {
     throw new Error('Já existe um aluno com esse CPF.');
   }
 
@@ -72,18 +47,14 @@ export async function criarAluno(dados) {
   return aluno.toJSON();
 }
 
-export async function atualizarAluno(id, dados) {
-  const aluno = academia.buscarAluno(id);
+// `cpf` identifica qual aluno será atualizado; o CPF que vier em `dados` é
+// ignorado, porque o CPF não muda.
+export async function atualizarAluno(cpf, dados) {
+  const aluno = academia.buscarAluno(cpf);
   if (!aluno) throw new Error('Aluno não encontrado.');
 
-  const { cpf, nome, idade, objetivo, plano } = validar(dados);
+  const { nome, idade, objetivo, plano } = validar(dados);
 
-  const outro = academia.buscarAlunoPorCpf(cpf);
-  if (outro && outro !== aluno) {
-    throw new Error('Já existe outro aluno com esse CPF.');
-  }
-
-  aluno.setCpf(cpf);
   aluno.setNome(nome);
   aluno.setIdade(idade);
   aluno.setObjetivo(objetivo);
@@ -92,7 +63,7 @@ export async function atualizarAluno(id, dados) {
   return aluno.toJSON();
 }
 
-export async function removerAluno(id) {
-  if (!academia.removerAluno(id)) throw new Error('Aluno não encontrado.');
+export async function removerAluno(cpf) {
+  if (!academia.removerAluno(cpf)) throw new Error('Aluno não encontrado.');
   salvar();
 }
