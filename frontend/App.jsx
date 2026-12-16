@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import PaginaAlunos from './components/Pages/PaginaAlunos.jsx';
-import PaginaProfessores from './components/Pages/PaginaProfessores.jsx';
-import Dashboard from './components/Dashboard/Dashboard.jsx';
+import PaginaAlunos from './src/components/Pages/PaginaAlunos.jsx';
+import PaginaProfessores from './src/components/Pages/PaginaProfessores.jsx';
+import Dashboard from './src/components/Dashboard/Dashboard.jsx';
 
 export default function App() {
   // Qual página está visível: 'alunos' ou 'professores'
