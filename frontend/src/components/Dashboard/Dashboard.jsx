@@ -1,4 +1,4 @@
-import Navbar from '../Navbar'
+import Navbar from '../Navbar/Navbar.jsx'
 
 export default function Dashboard() {
     return (

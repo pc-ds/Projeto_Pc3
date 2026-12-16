@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import PaginaAlunos from './src/components/PaginaAlunos.jsx';
-import PaginaProfessores from './src/components/PaginaProfessores.jsx';
+import PaginaAlunos from './src/components/Pages/PaginaAlunos.jsx';
+import PaginaProfessores from './src/components/Pages/PaginaProfessores.jsx';
 import Dashboard from './src/components/Dashboard/Dashboard.jsx';
 
 export default function App() {

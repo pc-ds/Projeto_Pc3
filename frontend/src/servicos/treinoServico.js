@@ -1,3 +1,3 @@
-import Treino from '../modelos/treino.js';
+import Treino from '../objetos/classes/Treino.jsx';
 import { academia, salvar } from './academia.js';
 
