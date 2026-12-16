@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PaginaAlunos from './components/PaginaAlunos.jsx';
 import PaginaProfessores from './components/PaginaProfessores.jsx';
+import Dashboard from './components/Dashboard/Dashboard.jsx';
 
 export default function App() {
   // Qual página está visível: 'alunos' ou 'professores'
@@ -8,7 +9,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>Academia</h1>
+      <Dashboard />
 
       <nav className="abas">
         <button
