@@ -1,16 +1,70 @@
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  background: rgba(20, 24, 33, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(47, 111, 237, 0.2);
+  border: 1px solid rgba(47, 111, 237, 0.45);
+  color: #7aa7ff;
+}
+
+.topo-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f4f6fb;
+  line-height: 1.2;
+}
+
+.topo-subtitulo {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #a4adc0;
+}
+
 .nav {
-    display: flex;
-    gap: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .nav a {
-    color: red;
-    font-size: 25px;
-    text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #cfd6e4;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Aba selecionada */
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
 .nav a.active {
-    color: white;
-    border-bottom: 2px solid white;
+  background: var(--destaque);
+  color: #ffffff;
 }
