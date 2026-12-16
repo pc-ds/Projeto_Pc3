@@ -1,34 +1,22 @@
-import { useState } from 'react';
+
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+
 import PaginaAlunos from './src/components/Pages/PaginaAlunos.jsx';
 import PaginaProfessores from './src/components/Pages/PaginaProfessores.jsx';
 import Dashboard from './src/components/Dashboard/Dashboard.jsx';
 
 export default function App() {
-  // Qual página está visível: 'alunos' ou 'professores'
-  const [aba, setAba] = useState('alunos');
+    return (
+        <BrowserRouter>
+            <main className="app">
+                <Dashboard />
 
-  return (
-    <main className="app">
-      <Dashboard />
-
-      <nav className="abas">
-        <button
-          type="button"
-          className={aba === 'alunos' ? '' : 'secundario'}
-          onClick={() => setAba('alunos')}
-        >
-          Alunos
-        </button>
-        <button
-          type="button"
-          className={aba === 'professores' ? '' : 'secundario'}
-          onClick={() => setAba('professores')}
-        >
-          Professores
-        </button>
-      </nav>
-
-      {aba === 'alunos' ? <PaginaAlunos /> : <PaginaProfessores />}
-    </main>
-  );
+                <Routes>
+                    <Route path="/" element={<Navigate to="/Dashboard" />} />
+                    <Route path="/alunos" element={<PaginaAlunos />} />
+                    <Route path="/professores" element={<PaginaProfessores />} />
+                </Routes>
+            </main>
+        </BrowserRouter>
+    );
 }

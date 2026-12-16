@@ -4,6 +4,13 @@
 }
 
 .nav a {
-    color: black;
+    color: red;
     font-size: 25px;
+    text-decoration: none;
+}
+
+/* Aba selecionada */
+.nav a.active {
+    color: white;
+    border-bottom: 2px solid white;
 }
