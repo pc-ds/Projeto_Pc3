@@ -4,8 +4,8 @@ import {
   criarProfessor,
   listarProfessores,
   removerProfessor,
-} from '../servicos/professorServico.js';
-import { mascararCpf, somenteDigitos } from '../utils/cpf.js';
+} from '../../servicos/professorServico.js';
+import { mascararCpf, somenteDigitos } from '../../utils/cpf.js';
 
 const FORM_VAZIO = { cpf: '', nome: '', idade: '', especialidade: '', registro: '' };
 

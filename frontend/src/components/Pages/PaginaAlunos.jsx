@@ -4,8 +4,8 @@ import {
   criarAluno,
   listarAlunos,
   removerAluno,
-} from '../servicos/alunoServico.js';
-import { mascararCpf, somenteDigitos } from '../utils/cpf.js';
+} from '../../servicos/alunoServico.js';
+import { mascararCpf, somenteDigitos } from '../../utils/cpf.js';
 
 const PLANOS = ['Mensal', 'Trimestral', 'Semestral', 'Anual'];
 const FORM_VAZIO = { cpf: '', nome: '', idade: '', objetivo: '', plano: PLANOS[0] };
