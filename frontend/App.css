@@ -2,8 +2,8 @@
   color-scheme: light dark;
   --borda: #c8ccd4;
   --destaque: #2f6fed;
-  --perigo: #c93a3a;
-  --fundo-card: rgba(127, 127, 127, 0.08);
+  --perigo: #d83e3e;
+  --fundo-card: rgba(65, 49, 49, 0.08);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
 }
