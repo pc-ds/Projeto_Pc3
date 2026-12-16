@@ -52,19 +52,22 @@ export default class Treino {
     return this.#cpfProfessor;
   }
 
-  toJSON(){
+  toJSON() {
     return {
-      cpfAluno: this.#cpfAluno,
-      exercicios: this.#exercicios,
-      frequencia: this.#frequencia,
-      cpfProfessor: this.#cpfProfessor
+      cpfAluno: this.getCpfAluno(),
+      exercicios: this.getExercicios(),
+      frequencia: this.getFrequencia(),
+      cpfProfessor: this.getCpfProfessor(),
     };
   }
 
-  fromJSON(json){
-    this.#cpfAluno = json.cpfAluno;
-    this.#exercicios = json.exercicios;
-    this.#frequencia = json.frequencia;
-    this.#cpfProfessor = json.cpfProfessor;
+  // static: é chamado na classe (Treino.fromJSON(dados)) e devolve um Treino novo
+  static fromJSON(dados) {
+    const treino = new Treino();
+    treino.setCpfAluno(dados.cpfAluno);
+    treino.setExercicios(dados.exercicios);
+    treino.setFrequencia(dados.frequencia);
+    treino.setCpfProfessor(dados.cpfProfessor);
+    return treino;
   }
 }

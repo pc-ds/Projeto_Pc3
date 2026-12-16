@@ -52,8 +52,17 @@ export async function atualizarProfessor(cpf, dados) {
 }
 
 export async function removerProfessor(cpf) {
-  if (!academia.removerProfessor(cpf)) {
+  if (!academia.buscarProfessor(cpf)) {
     throw new Error('Professor não encontrado.');
   }
+  // Os treinos ficam dentro dos alunos: sem esta checagem, eles ficariam
+  // apontando para um professor que não existe mais
+  if (academia.buscarTreinosDoProfessor(cpf).length > 0) {
+    throw new Error(
+      'Este professor ainda tem treinos. Exclua os treinos dele antes de excluí-lo.',
+    );
+  }
+
+  academia.removerProfessor(cpf);
   salvar();
 }

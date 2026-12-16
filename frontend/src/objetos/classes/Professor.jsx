@@ -1,10 +1,10 @@
 import Pessoa from './Pessoa.jsx';
-import Treino from './Treino.jsx';
 
+// Os treinos não ficam no professor: ficam dentro de cada aluno. Para saber os
+// treinos de um professor, use academia.buscarTreinosDoProfessor(cpf).
 export default class Professor extends Pessoa {
   #especialidade;
   #registro;
-  #treinos = [];
 
   constructor(cpf, nome, idade, especialidade, registro) {
     super();
@@ -38,38 +38,6 @@ export default class Professor extends Pessoa {
   getRegistro() {
     return this.#registro;
   }
-
-  setTreinos(treinos) {
-    if (treinos) {
-      this.#treinos = treinos;
-      return true;
-    }
-    return false;
-  }
-
-  getTreinos() {
-    return this.#treinos;
-  }
-
-  adicionarTreino(treino) {
-    if (treino && treino instanceof Treino) {
-      this.#treinos.push(treino);
-      return true;
-    }
-    return false;
-  }
-
-  removerTreino(treino) {
-    if (treino && treino instanceof Treino) {
-      const index = this.#treinos.indexOf(treino);
-      if (index > -1) {
-        this.#treinos.splice(index, 1);
-        return true;
-      }
-    }
-    return false;
-  }
-
 
   toJSON() {
     return {

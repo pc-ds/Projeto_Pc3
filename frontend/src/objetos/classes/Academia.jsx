@@ -1,5 +1,6 @@
 import Aluno from './Aluno.jsx';
 import Professor from './Professor.jsx';
+import Treino from './Treino.jsx';
 
 // Guarda os alunos e professores em arrays comuns.
 // O CPF é o identificador: não pode haver dois alunos (nem dois professores)
@@ -23,19 +24,10 @@ export default class Academia {
     return this.#alunos.find((aluno) => aluno.getCpf() === cpf);
   }
 
-  // Remove o aluno e também os treinos dele, para não sobrar treino órfão
+  // Os treinos ficam dentro do aluno, então saem junto com ele
   removerAluno(cpf) {
     const indice = this.#alunos.findIndex((aluno) => aluno.getCpf() === cpf);
     if (indice === -1) return false;
-
-    for (const professor of this.#professores) {
-      const treinosDoAluno = professor
-        .getTreinos()
-        .filter((treino) => treino.getCpfAluno() === cpf);
-      for (const treino of treinosDoAluno) {
-        professor.removerTreino(treino);
-      }
-    }
 
     this.#alunos.splice(indice, 1);
     return true;
@@ -60,11 +52,14 @@ export default class Academia {
     return this.#professores.find((professor) => professor.getCpf() === cpf);
   }
 
+  // Recusa (devolve false) se o professor não existe OU se ainda tem treinos,
+  // para nenhum treino ficar apontando para um professor que não existe mais
   removerProfessor(cpf) {
     const indice = this.#professores.findIndex(
       (professor) => professor.getCpf() === cpf,
     );
     if (indice === -1) return false;
+    if (this.buscarTreinosDoProfessor(cpf).length > 0) return false;
 
     this.#professores.splice(indice, 1);
     return true;
@@ -75,11 +70,56 @@ export default class Academia {
   }
 
   // ---------- Treinos ----------
+  // Os treinos ficam guardados dentro do aluno. Cada aluno tem no máximo um
+  // treino por professor: o par (CPF do aluno, CPF do professor) identifica
+  // o treino.
 
-  // Os treinos ficam guardados em cada professor; aqui juntamos os do aluno
+  // Devolve false se o aluno ou o professor não existem, ou se o aluno já
+  // tem treino com esse professor
+  adicionarTreino(treino) {
+    if (!(treino instanceof Treino)) return false;
+
+    const aluno = this.buscarAluno(treino.getCpfAluno());
+    if (!aluno) return false;
+    if (!this.buscarProfessor(treino.getCpfProfessor())) return false;
+    if (aluno.buscarTreino(treino.getCpfProfessor())) return false;
+
+    return aluno.adicionarTreino(treino);
+  }
+
+  // Devolve o treino ou undefined, se não existir
+  buscarTreino(cpfAluno, cpfProfessor) {
+    const aluno = this.buscarAluno(cpfAluno);
+    if (!aluno) return undefined;
+    return aluno.buscarTreino(cpfProfessor);
+  }
+
+  removerTreino(cpfAluno, cpfProfessor) {
+    const aluno = this.buscarAluno(cpfAluno);
+    if (!aluno) return false;
+
+    const treino = aluno.buscarTreino(cpfProfessor);
+    if (!treino) return false;
+
+    return aluno.removerTreino(treino);
+  }
+
   buscarTreinosDoAluno(cpfAluno) {
-    return this.#professores.flatMap((professor) =>
-      professor.getTreinos().filter((t) => t.getCpfAluno() === cpfAluno),
-    );
+    const aluno = this.buscarAluno(cpfAluno);
+    return aluno ? aluno.getTreinos().slice() : [];
+  }
+
+  // Percorre todos os alunos e devolve pares { aluno, treino } com os treinos
+  // do professor. O aluno vem junto para quem chama poder mostrar o nome dele.
+  buscarTreinosDoProfessor(cpfProfessor) {
+    const pares = [];
+    for (const aluno of this.#alunos) {
+      for (const treino of aluno.getTreinos()) {
+        if (treino.getCpfProfessor() === cpfProfessor) {
+          pares.push({ aluno, treino });
+        }
+      }
+    }
+    return pares;
   }
 }

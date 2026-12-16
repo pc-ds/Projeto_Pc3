@@ -62,6 +62,11 @@ export default class Aluno extends Pessoa {
     return false;
   }
 
+  // Cada aluno tem no máximo um treino por professor, então o CPF do
+  // professor basta para achar o treino. Devolve undefined se não existir.
+  buscarTreino(cpfProfessor) {
+    return this.#treinos.find((treino) => treino.getCpfProfessor() === cpfProfessor);
+  }
 
   toJSON() {
     return {
@@ -70,16 +75,24 @@ export default class Aluno extends Pessoa {
       idade: this.getIdade(),
       objetivo: this.getObjetivo(),
       plano: this.getPlano(),
+      treinos: this.getTreinos().map((treino) => treino.toJSON()),
     };
   }
 
   static fromJSON(dados) {
-    return new Aluno(
+    const aluno = new Aluno(
       dados.cpf,
       dados.nome,
       dados.idade,
       dados.objetivo,
       dados.plano,
     );
+
+    // `?? []` usa uma lista vazia se o aluno foi salvo antes de existirem treinos
+    for (const dadosTreino of dados.treinos ?? []) {
+      aluno.adicionarTreino(Treino.fromJSON(dadosTreino));
+    }
+
+    return aluno;
   }
 }
