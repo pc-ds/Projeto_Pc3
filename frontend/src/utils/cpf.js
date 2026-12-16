@@ -1,12 +1,7 @@
-// Remove tudo que não for número: "123.456-7a" vira "1234567".
-// /\D/g é uma expressão regular: \D casa com qualquer caractere que NÃO é
-// dígito, e o g (global) faz trocar todas as ocorrências, não só a primeira.
 export function somenteDigitos(valor) {
   return String(valor ?? '').replace(/\D/g, '');
 }
 
-// Mostra o CPF com pontos e traço, mesmo que esteja incompleto:
-// "1234" vira "123.4" e "12345678901" vira "123.456.789-01".
 export function mascararCpf(valor) {
   const digitos = somenteDigitos(valor);
   const p1 = digitos.slice(0, 3);

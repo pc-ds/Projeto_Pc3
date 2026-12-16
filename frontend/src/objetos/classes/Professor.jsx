@@ -70,8 +70,7 @@ export default class Professor extends Pessoa {
     return false;
   }
 
-  // Os campos são privados, então o JSON.stringify precisa desta ajuda.
-  // Os treinos ainda não são salvos.
+
   toJSON() {
     return {
       cpf: this.getCpf(),

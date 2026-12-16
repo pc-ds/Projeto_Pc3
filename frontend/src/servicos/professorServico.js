@@ -2,12 +2,6 @@ import Professor from '../objetos/classes/Professor.jsx';
 import { somenteDigitos } from '../utils/cpf.js';
 import { academia, salvar } from './academia.js';
 
-// Camada de acesso aos dados de professores. Segue o mesmo molde do
-// alunoServico: a tela recebe objetos simples, e trocar o localStorage por um
-// backend significa só reescrever o corpo destas funções.
-//
-// O CPF identifica o professor. Por isso ele não pode ser alterado na edição.
-
 function validar(dados) {
   const cpf = somenteDigitos(dados.cpf);
   const nome = String(dados.nome ?? '').trim();
@@ -43,8 +37,6 @@ export async function criarProfessor(dados) {
   return professor.toJSON();
 }
 
-// `cpf` identifica qual professor será atualizado; o CPF que vier em `dados`
-// é ignorado, porque o CPF não muda.
 export async function atualizarProfessor(cpf, dados) {
   const professor = academia.buscarProfessor(cpf);
   if (!professor) throw new Error('Professor não encontrado.');

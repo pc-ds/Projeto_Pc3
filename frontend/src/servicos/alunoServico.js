@@ -2,16 +2,6 @@ import Aluno from '../objetos/classes/Aluno.jsx';
 import { somenteDigitos } from '../utils/cpf.js';
 import { academia, salvar } from './academia.js';
 
-// Camada de acesso aos dados de alunos.
-//
-// A tela só conversa com este arquivo, e ele devolve objetos simples (sem as
-// classes). Hoje os dados ficam no localStorage (veja academia.js); quando
-// houver um backend, basta trocar o corpo destas funções por chamadas fetch,
-// mantendo os mesmos nomes, argumentos e retornos. As funções já são async
-// por esse motivo.
-//
-// O CPF identifica o aluno. Por isso ele não pode ser alterado na edição.
-
 function validar(dados) {
   const cpf = somenteDigitos(dados.cpf);
   const nome = String(dados.nome ?? '').trim();
@@ -47,8 +37,6 @@ export async function criarAluno(dados) {
   return aluno.toJSON();
 }
 
-// `cpf` identifica qual aluno será atualizado; o CPF que vier em `dados` é
-// ignorado, porque o CPF não muda.
 export async function atualizarAluno(cpf, dados) {
   const aluno = academia.buscarAluno(cpf);
   if (!aluno) throw new Error('Aluno não encontrado.');

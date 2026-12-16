@@ -13,7 +13,6 @@ const FORM_VAZIO = { cpf: '', nome: '', idade: '', objetivo: '', plano: PLANOS[0
 export default function PaginaAlunos() {
   const [alunos, setAlunos] = useState([]);
   const [form, setForm] = useState(FORM_VAZIO);
-  // CPF do aluno que está sendo editado (null = cadastrando um novo)
   const [editandoCpf, setEditandoCpf] = useState(null);
   const [erro, setErro] = useState('');
 
@@ -29,7 +28,6 @@ export default function PaginaAlunos() {
 
   function atualizarCampo(evento) {
     const { name, value } = evento.target;
-    // No CPF, guarda só os 11 primeiros dígitos; a máscara é só visual
     const novoValor = name === 'cpf' ? somenteDigitos(value).slice(0, 11) : value;
     setForm({ ...form, [name]: novoValor });
   }

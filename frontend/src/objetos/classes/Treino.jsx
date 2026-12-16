@@ -1,4 +1,3 @@
-// O treino liga um aluno a um professor pelo CPF de cada um.
 export default class Treino {
   #cpfAluno;
   #exercicios;
@@ -51,5 +50,21 @@ export default class Treino {
 
   getCpfProfessor() {
     return this.#cpfProfessor;
+  }
+
+  toJSON(){
+    return {
+      cpfAluno: this.#cpfAluno,
+      exercicios: this.#exercicios,
+      frequencia: this.#frequencia,
+      cpfProfessor: this.#cpfProfessor
+    };
+  }
+
+  fromJSON(json){
+    this.#cpfAluno = json.cpfAluno;
+    this.#exercicios = json.exercicios;
+    this.#frequencia = json.frequencia;
+    this.#cpfProfessor = json.cpfProfessor;
   }
 }
