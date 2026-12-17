@@ -26,4 +26,23 @@ export default class AlunoDAO {
     return true;
 }
 
+listar() {
+    return [...this.#alunos]; // devolve uma cópia
+}
+
+atualizar(aluno) {
+    if (!aluno) {
+        return false;
+    }
+
+    const indice = this.#alunos.findIndex(a => a.id === aluno.id);
+
+    if (indice === -1) {
+        return false; // não encontrou
+    }
+
+    this.#alunos[indice] = aluno;
+    return true;
+}
+
 }
