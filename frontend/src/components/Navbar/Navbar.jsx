@@ -17,7 +17,6 @@ export default function Navbar() {
       </div>
 
       <nav className="nav" aria-label="Navegação principal">
-        <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/alunos">Alunos</NavLink>
         <NavLink to="/professores">Professores</NavLink>
       </nav>

@@ -64,8 +64,8 @@ export default class Aluno extends Pessoa {
 
   // Cada aluno tem no máximo um treino por professor, então o CPF do
   // professor basta para achar o treino. Devolve undefined se não existir.
-  buscarTreino(cpfProfessor) {
-    return this.#treinos.find((treino) => treino.getCpfProfessor() === cpfProfessor);
+  buscarTreino(idTreino) {
+    return this.#treinos.find((treino) => treino.getId() === idTreino);
   }
 
   toJSON() {

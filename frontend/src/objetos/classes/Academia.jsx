@@ -74,36 +74,51 @@ export default class Academia {
   // treino por professor: o par (CPF do aluno, CPF do professor) identifica
   // o treino.
 
-  // Devolve false se o aluno ou o professor não existem, ou se o aluno já
-  // tem treino com esse professor
+   // Qual número terá o próximo treino que este aluno receber deste professor.
+  // Usa o maior número que já existe + 1 (e não a quantidade de treinos),
+  // para nunca repetir um id depois de uma exclusão: se existem os treinos
+  // 1, 2 e 3 e o 2 é excluído, o próximo é o 4, não o 3.
+  proximoNumeroDoTreino(cpfAluno, cpfProfessor) {
+    let maior = 0;
+    for (const treino of this.buscarTreinosDoAluno(cpfAluno)) {
+      if (treino.getCpfProfessor() === cpfProfessor && treino.getNumero() > maior) {
+        maior = treino.getNumero();
+      }
+    }
+    return maior + 1;
+  }
+
+  // Devolve false se o aluno ou o professor não existem, se o treino não tem
+  // número ou se já existe um treino com o mesmo id
   adicionarTreino(treino) {
     if (!(treino instanceof Treino)) return false;
+    if (!treino.getNumero()) return false;
 
     const aluno = this.buscarAluno(treino.getCpfAluno());
     if (!aluno) return false;
     if (!this.buscarProfessor(treino.getCpfProfessor())) return false;
-    if (aluno.buscarTreino(treino.getCpfProfessor())) return false;
+    if (aluno.buscarTreino(treino.getId())) return false;
 
     return aluno.adicionarTreino(treino);
   }
 
-  // Devolve o treino ou undefined, se não existir
-  buscarTreino(cpfAluno, cpfProfessor) {
-    const aluno = this.buscarAluno(cpfAluno);
-    if (!aluno) return undefined;
-    return aluno.buscarTreino(cpfProfessor);
+  // Procura o treino pelo id, em todos os alunos. Devolve undefined se não existir.
+  buscarTreino(idTreino) {
+    for (const aluno of this.#alunos) {
+      const treino = aluno.buscarTreino(idTreino);
+      if (treino) return treino;
+    }
+    return undefined;
   }
 
-  removerTreino(cpfAluno, cpfProfessor) {
-    const aluno = this.buscarAluno(cpfAluno);
-    if (!aluno) return false;
-
-    const treino = aluno.buscarTreino(cpfProfessor);
-    if (!treino) return false;
-
-    return aluno.removerTreino(treino);
+  removerTreino(idTreino) {
+    for (const aluno of this.#alunos) {
+      const treino = aluno.buscarTreino(idTreino);
+      if (treino) return aluno.removerTreino(treino);
+    }
+    return false;
   }
-
+  
   buscarTreinosDoAluno(cpfAluno) {
     const aluno = this.buscarAluno(cpfAluno);
     return aluno ? aluno.getTreinos().slice() : [];

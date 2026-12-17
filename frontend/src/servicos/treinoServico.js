@@ -2,14 +2,6 @@ import Treino from '../objetos/classes/Treino.jsx';
 import { somenteDigitos } from '../utils/cpf.js';
 import { academia, salvar } from './academia.js';
 
-// Camada de acesso aos dados de treinos. Segue o mesmo molde dos outros
-// serviços: a tela manda dados simples, recebe objetos simples, e qualquer
-// problema vira um erro com mensagem em português.
-//
-// Os treinos ficam dentro do aluno. Cada aluno tem no máximo um treino por
-// professor, então o par (CPF do aluno, CPF do professor) identifica o treino.
-// Não há "atualizar": para mudar um treino, exclua e crie de novo.
-
 // Converte o Treino em objeto simples e acrescenta os nomes, para a tela
 // mostrar "Ana" em vez de só um CPF
 function paraTela(treino) {
@@ -66,15 +58,11 @@ export async function criarTreino(dados) {
     throw new Error('Professor não encontrado.');
   }
   if (exercicios.length === 0) throw new Error('Informe pelo menos um exercício.');
-  if (academia.buscarTreino(cpfAluno, cpfProfessor)) {
-    throw new Error(
-      'Este aluno já tem um treino com este professor. Exclua o treino atual para criar outro.',
-    );
-  }
 
   const treino = new Treino();
   treino.setCpfAluno(cpfAluno);
   treino.setCpfProfessor(cpfProfessor);
+  treino.setNumero(academia.proximoNumeroDoTreino(cpfAluno, cpfProfessor));
   treino.setExercicios(exercicios);
   treino.setFrequencia(frequencia);
 
@@ -85,11 +73,10 @@ export async function criarTreino(dados) {
   return paraTela(treino);
 }
 
-export async function removerTreino(cpfAluno, cpfProfessor) {
-  const removido = academia.removerTreino(
-    somenteDigitos(cpfAluno),
-    somenteDigitos(cpfProfessor),
-  );
-  if (!removido) throw new Error('Treino não encontrado.');
+// `idTreino` é o campo `id` que a lista devolve
+export async function removerTreino(idTreino) {
+  if (!academia.removerTreino(somenteDigitos(idTreino))) {
+    throw new Error('Treino não encontrado.');
+  }
   salvar();
 }
