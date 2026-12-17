@@ -1,57 +1,25 @@
-import Aluno from '../objetos/classes/Aluno.jsx';
 import { somenteDigitos } from '../utils/cpf.js';
-import { academia, salvar } from './academia.js';
+import { requisicaoApi } from './api.js';
 
-function validar(dados) {
+function validar(dados, cpfObrigatorio = true) {
   const cpf = somenteDigitos(dados.cpf);
-  const nome = String(dados.nome ?? '').trim();
-  const idade = Number(dados.idade);
-  const objetivo = String(dados.objetivo ?? '').trim();
-  const plano = String(dados.plano ?? '').trim();
-
-  if (cpf.length !== 11) throw new Error('O CPF deve ter 11 dígitos.');
-  if (!nome) throw new Error('Informe o nome.');
-  if (!Number.isInteger(idade) || idade < 1 || idade > 120) {
-    throw new Error('Informe uma idade válida (de 1 a 120).');
-  }
-  if (!objetivo) throw new Error('Informe o objetivo.');
-  if (!plano) throw new Error('Escolha um plano.');
-
-  return { cpf, nome, idade, objetivo, plano };
+  const valores = {
+    nome: String(dados.nome ?? '').trim(),
+    idade: Number(dados.idade),
+    objetivo: String(dados.objetivo ?? '').trim(),
+    plano: String(dados.plano ?? '').trim(),
+  };
+  if (cpfObrigatorio && cpf.length !== 11) throw new Error('O CPF deve ter 11 dígitos.');
+  if (!valores.nome) throw new Error('Informe o nome.');
+  if (!Number.isInteger(valores.idade) || valores.idade < 1 || valores.idade > 120) throw new Error('Informe uma idade válida (de 1 a 120).');
+  if (!valores.objetivo) throw new Error('Informe o objetivo.');
+  if (!valores.plano) throw new Error('Escolha um plano.');
+  return cpfObrigatorio ? { cpf, ...valores } : valores;
 }
 
-export async function listarAlunos() {
-  return academia.listarAlunos().map((aluno) => aluno.toJSON());
-}
-
-export async function criarAluno(dados) {
-  const { cpf, nome, idade, objetivo, plano } = validar(dados);
-
-  if (academia.buscarAluno(cpf)) {
-    throw new Error('Já existe um aluno com esse CPF.');
-  }
-
-  const aluno = new Aluno(cpf, nome, idade, objetivo, plano);
-  academia.adicionarAluno(aluno);
-  salvar();
-  return aluno.toJSON();
-}
-
-export async function atualizarAluno(cpf, dados) {
-  const aluno = academia.buscarAluno(cpf);
-  if (!aluno) throw new Error('Aluno não encontrado.');
-
-  const { nome, idade, objetivo, plano } = validar(dados);
-
-  aluno.setNome(nome);
-  aluno.setIdade(idade);
-  aluno.setObjetivo(objetivo);
-  aluno.setPlano(plano);
-  salvar();
-  return aluno.toJSON();
-}
-
-export async function removerAluno(cpf) {
-  if (!academia.removerAluno(cpf)) throw new Error('Aluno não encontrado.');
-  salvar();
-}
+export const listarAlunos = () => requisicaoApi('/alunos');
+export const criarAluno = (dados) => requisicaoApi('/alunos', { method: 'POST', body: JSON.stringify(validar(dados)) });
+export const atualizarAluno = (cpf, dados) => requisicaoApi(`/alunos/${somenteDigitos(cpf)}`, {
+  method: 'PUT', body: JSON.stringify(validar(dados, false)),
+});
+export const removerAluno = (cpf) => requisicaoApi(`/alunos/${somenteDigitos(cpf)}`, { method: 'DELETE' });
