@@ -1,7 +1,0 @@
-.painel-treinos { margin-top: 2rem; padding: 1.25rem; border: 1px solid #d7dce2; border-radius: 10px; }
-.lista-treinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-.item-treino { padding: 1rem; border: 1px solid #d7dce2; border-radius: 8px; }
-.item-treino h4 { margin-top: 0; }
-.formulario-treino { margin-top: 1.5rem; }
-.acoes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.acoes h3 { margin-right: auto; }

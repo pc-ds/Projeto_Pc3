@@ -1,15 +1,52 @@
 export default class Treino {
   #cpfAluno;
-  #exercicios = [];
-  #frequencia;
   #cpfProfessor;
   #numero;
+  #exercicios = [];
+  #frequencia;
 
   setCpfAluno(cpfAluno) {
-    if (cpfAluno) { this.#cpfAluno = cpfAluno; return true; }
+    if (cpfAluno) {
+      this.#cpfAluno = String(cpfAluno);
+      return true;
+    }
     return false;
   }
-  getCpfAluno() { return this.#cpfAluno; }
+
+  getCpfAluno() {
+    return this.#cpfAluno;
+  }
+
+  setCpfProfessor(cpfProfessor) {
+    if (cpfProfessor) {
+      this.#cpfProfessor = String(cpfProfessor);
+      return true;
+    }
+    return false;
+  }
+
+  getCpfProfessor() {
+    return this.#cpfProfessor;
+  }
+
+  setNumero(numero) {
+    const valor = Number(numero);
+    if (Number.isInteger(valor) && valor > 0) {
+      this.#numero = valor;
+      return true;
+    }
+    return false;
+  }
+
+  getNumero() {
+    return this.#numero;
+  }
+
+  // O ID é único para a combinação aluno + professor + número do treino.
+  getId() {
+    if (!this.#cpfAluno || !this.#cpfProfessor || !this.#numero) return '';
+    return `${this.#cpfAluno}${this.#cpfProfessor}${this.#numero}`;
+  }
 
   setExercicios(exercicios) {
     if (Array.isArray(exercicios) && exercicios.length > 0) {
@@ -18,45 +55,32 @@ export default class Treino {
     }
     return false;
   }
-  getExercicios() { return [...this.#exercicios]; }
+
+  getExercicios() {
+    return [...this.#exercicios];
+  }
 
   setFrequencia(frequencia) {
-    const numero = Number(frequencia);
-    if (Number.isInteger(numero) && numero >= 1 && numero <= 7) {
-      this.#frequencia = numero;
+    const valor = Number(frequencia);
+    if (Number.isInteger(valor) && valor >= 1 && valor <= 7) {
+      this.#frequencia = valor;
       return true;
     }
     return false;
   }
-  getFrequencia() { return this.#frequencia; }
 
-  setCpfProfessor(cpfProfessor) {
-    if (cpfProfessor) { this.#cpfProfessor = cpfProfessor; return true; }
-    return false;
-  }
-  getCpfProfessor() { return this.#cpfProfessor; }
-
-  setNumero(numero) {
-    const valor = Number(numero);
-    if (Number.isInteger(valor) && valor > 0) { this.#numero = valor; return true; }
-    return false;
-  }
-  getNumero() { return this.#numero; }
-
-  // Identificador determinístico: os dois CPFs (11 dígitos cada) + número.
-  getId() {
-    if (!this.#cpfAluno || !this.#cpfProfessor || !this.#numero) return undefined;
-    return `${this.#cpfAluno}${this.#cpfProfessor}${this.#numero}`;
+  getFrequencia() {
+    return this.#frequencia;
   }
 
   toJSON() {
     return {
-      id: this.getId(),
-      numero: this.getNumero(),
       cpfAluno: this.getCpfAluno(),
+      cpfProfessor: this.getCpfProfessor(),
+      numero: this.getNumero(),
+      id: this.getId(),
       exercicios: this.getExercicios(),
       frequencia: this.getFrequencia(),
-      cpfProfessor: this.getCpfProfessor(),
     };
   }
 
@@ -64,7 +88,8 @@ export default class Treino {
     const treino = new Treino();
     treino.setCpfAluno(dados.cpfAluno);
     treino.setCpfProfessor(dados.cpfProfessor);
-    treino.setNumero(dados.numero ?? dados.id?.slice(22));
+    // Compatibilidade com treinos gravados antes da inclusão do número.
+    treino.setNumero(dados.numero ?? 1);
     treino.setExercicios(dados.exercicios ?? []);
     treino.setFrequencia(dados.frequencia);
     return treino;
