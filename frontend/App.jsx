@@ -4,6 +4,7 @@ import Navbar from './src/components/Navbar/Navbar.jsx';
 import Dashboard from './src/components/Dashboard/Dashboard.jsx';
 import PaginaAlunos from './src/components/Pages/PaginaAlunos.jsx';
 import PaginaProfessores from './src/components/Pages/PaginaProfessores.jsx';
+import './src/components/Pages/Pages.css';
 
 export default function App() {
   return (
