@@ -4,7 +4,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 const app = express();
-const db = new DatabaseSync(fileURLToPath(new URL('./academia.db', import.meta.url)));
+const db = new DatabaseSync(
+  process.env.VERCEL ? '/tmp/academia.db' : fileURLToPath(new URL('./academia.db', import.meta.url))
+);
 const PORT = Number(process.env.PORT) || 3000;
 
 db.exec(`
@@ -189,4 +191,5 @@ app.get('/api/relatorios/treinos-por-professor', (_req, res) => {
 });
 
 app.use((_req, res) => fail(res, 404, 'Rota não encontrada.'));
-app.listen(PORT, () => console.log(`API da academia rodando em http://localhost:${PORT}`));
+if (!process.env.VERCEL) app.listen(PORT, () => console.log(`API da academia rodando em http://localhost:${PORT}`));
+export default app;
